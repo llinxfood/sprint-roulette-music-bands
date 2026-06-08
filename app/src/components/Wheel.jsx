@@ -56,8 +56,15 @@ const Wheel = forwardRef(function Wheel({ items, onResult }, ref) {
     setWinner(-1)
     const idx = Math.floor(Math.random() * n)
     const extraTurns = 5 + Math.floor(Math.random() * 4)
-    const target = 360 * extraTurns + (360 - (idx * (360 / n) + (360 / n) / 2))
-    setRotation(prev => prev + target)
+    const segDeg = 360 / n
+    // Ángulo (mod 360) que deja el centro del sector idx bajo la flecha (arriba)
+    const targetMod = ((360 - (idx * segDeg + segDeg / 2)) % 360 + 360) % 360
+    setRotation(prev => {
+      const cur = ((prev % 360) + 360) % 360       // posición actual normalizada
+      let delta = (targetMod - cur) % 360
+      if (delta < 0) delta += 360                  // siempre girar hacia delante
+      return prev + extraTurns * 360 + delta
+    })
     setTimeout(() => {
       setSpinning(false)
       setWinner(idx)
