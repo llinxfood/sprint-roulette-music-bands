@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1020;        /* fondo base */
+  --color-ink-2: #11162b;
+  --color-panel: #161d36;      /* tarjetas */
+  --color-line: #2a335a;
+  --color-mist: #e7eaf6;       /* texto */
+  --color-muted: #8b93b8;      /* texto secundario */
+  --color-indigo: #818cf8;
+  --color-violet: #a78bfa;
+  --color-cyan: #22d3ee;
+  --color-fuchsia: #e879f9;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-mist);
+  background:
+    radial-gradient(900px 600px at 15% -5%, rgba(129,140,248,.18), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(34,211,238,.14), transparent 55%),
+    linear-gradient(180deg, var(--color-ink-2), var(--color-ink));
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.grad-text {
+  background: linear-gradient(90deg, var(--color-indigo), var(--color-cyan));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.grad-btn {
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  color: #0b1020;
+}
+
+.wheel-spin { transition: transform 6s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+.animate-fade-up { animation: fade-up .4s ease both; }

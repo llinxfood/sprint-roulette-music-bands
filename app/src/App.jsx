@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react'
+import confetti from 'canvas-confetti'
+import { decks, deckById } from './data.js'
+import Wheel from './components/Wheel.jsx'
+
+const SITE_URL = 'https://llinxfood.github.io/sprint-roulette/'
+
+export default function App() {
+  const [deckId, setDeckId] = useState('bands')
+  const [result, setResult] = useState(null)
+  const [history, setHistory] = useState([])
+  const [copied, setCopied] = useState('')
+  const wheelRef = useRef(null)
+  const resultRef = useRef(null)
+
+  const deck = deckById(deckId)
+
+  // deep link ?#deck=cars
+  useEffect(() => {
+    const m = window.location.hash.match(/deck=([\w-]+)/)
+    if (m && decks.some(d => d.id === m[1])) setDeckId(m[1])
+  }, [])
+  useEffect(() => { window.history.replaceState(null, '', `#deck=${deckId}`) }, [deckId])
+
+  function onResult(name) {
+    setResult({ name, deck })
+    setHistory(h => [{ name, icon: deck.icon }, ...h].slice(0, 8))
+    confetti({ particleCount: 130, spread: 80, origin: { y: 0.35 }, colors: ['#818cf8', '#22d3ee', '#a78bfa', '#e879f9'] })
+    resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+
+  function copy(text, tag) {
+    navigator.clipboard?.writeText(text).then(() => { setCopied(tag); setTimeout(() => setCopied(''), 1600) })
+  }
+
+  const shareText = result ? `🎡 Sprint Roulette picked "${result.name}" (${result.deck.label}) for my next sprint!` : 'Sprint Roulette'
+  const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`
+  const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + SITE_URL)}`
+
+  const pill = "rounded-full px-3.5 py-2 text-sm font-semibold transition"
+
+  return (
+    <div className="flex min-h-screen flex-col items-center px-4 pb-16">
+      {/* HERO */}
+      <header className="w-full max-w-3xl pt-14 text-center">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.32em] text-cyan">For agile teams & curious minds</p>
+        <h1 className="font-display text-5xl font-bold leading-[1.04] sm:text-6xl">
+          Sprint <span className="grad-text">Roulette</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-[42ch] text-base text-muted sm:text-lg">
+          Spin the wheel to name your next sprint — or pick literally anything at random. Choose a deck and let chance decide. 🎡
+        </p>
+      </header>
+
+      {/* DECK SELECTOR */}
+      <div className="mt-9 flex w-full max-w-4xl flex-wrap justify-center gap-2.5">
+        {decks.map(d => (
+          <button key={d.id} onClick={() => setDeckId(d.id)}
+            className={`${pill} ${d.id === deckId ? 'grad-btn shadow-lg shadow-cyan/20' : 'border border-line bg-panel/60 text-mist hover:border-indigo/60'}`}>
+            {d.icon} {d.label}
+          </button>
+        ))}
+      </div>
+
+      {/* WHEEL */}
+      <section className="mt-10 w-full">
+        <Wheel ref={wheelRef} items={deck.items} onResult={onResult} />
+
+        <div ref={resultRef} className="mt-8">
+          {result ? (
+            <div className="animate-fade-up mx-auto w-full max-w-xl rounded-3xl border border-line bg-panel/70 p-7 text-center backdrop-blur">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{result.deck.icon} {result.deck.label}</p>
+              <h2 className="mt-2 font-display text-4xl font-bold sm:text-5xl"><span className="grad-text">{result.name}</span></h2>
+              <p className="mt-3 text-sm text-muted">Your next sprint name. 🚀</p>
+              <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+                <button onClick={() => wheelRef.current?.spin()} className="grad-btn rounded-full px-5 py-2.5 text-sm font-bold">🎡 Spin again</button>
+                <button onClick={() => copy(result.name, 'name')} className="rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
+                  {copied === 'name' ? '✓ Copied!' : '📋 Copy name'}
+                </button>
+                <a href={linkedInUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
+                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.3H4.6V19h2.5V9.3zM5.85 8.2a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM19.4 19h-2.5v-4.9c0-1.2-.43-2-1.5-2-.82 0-1.3.55-1.52 1.08-.08.19-.1.45-.1.72V19H11.3s.03-8.9 0-9.7h2.5v1.37c.33-.51.92-1.24 2.25-1.24 1.64 0 2.87 1.07 2.87 3.38V19z"/></svg>
+                  Share
+                </a>
+                <a href={waUrl} target="_blank" rel="noopener" className="rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">🟢 WhatsApp</a>
+              </div>
+            </div>
+          ) : (
+            <p className="mx-auto max-w-md text-center text-muted">Pick a deck above, hit <b className="text-cyan">SPIN</b>, and let the wheel decide. 🎯</p>
+          )}
+        </div>
+      </section>
+
+      {/* HISTORY */}
+      {history.length > 0 && (
+        <section className="mt-10 w-full max-w-3xl text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-muted">Recent picks</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {history.map((h, i) => (
+              <span key={i} className="rounded-full border border-line bg-panel/50 px-3 py-1 text-sm text-mist">{h.icon} {h.name}</span>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* FOOTER */}
+      <footer className="mt-16 text-center text-sm text-muted">
+        <button onClick={() => copy(SITE_URL, 'link')} className="rounded-full border border-line bg-panel px-4 py-2 font-semibold text-mist transition hover:border-indigo/60">
+          {copied === 'link' ? '✓ Link copied!' : '🔗 Copy link'}
+        </button>
+        <p className="mt-5 opacity-80">Built with ⚡ React + Vite · {decks.length} decks · {decks.reduce((s, d) => s + d.items.length, 0)} options</p>
+      </footer>
+    </div>
+  )
+}
