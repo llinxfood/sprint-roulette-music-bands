@@ -1,25 +1,25 @@
 # 🎸 Sprint Roulette — Music Bands
 
-Una ruleta para elegir el **nombre del próximo sprint** al azar, con temática de **grupos de música**. Gira, suelta y deja que la suerte bautice el sprint. 🎡
+A roulette wheel to pick the **name of your next sprint** at random, themed around **music bands**. Spin it, let go, and let luck name the sprint. 🎡
 
-## 🚀 Cómo usarla
+## 🚀 How to use it
 
 - **Online:** 👉 https://llinxfood.github.io/sprint-roulette-music-bands/
-- **En local:** descarga `index.html` y ábrelo con doble clic en cualquier navegador.
+- **Locally:** download `index.html` and open it with a double click in any browser.
 
-No necesita instalación, ni servidor, ni cuenta. Es un único archivo HTML autónomo.
+No installation, no server, no account needed. It's a single self-contained HTML file.
 
-## ✨ Características
+## ✨ Features
 
-- 🎯 Selección aleatoria con animación de giro
-- 🎸 Lista de nombres con temática de bandas de música
-- 📱 Funciona en móvil y ordenador
-- ⚡ Cero dependencias — solo HTML, CSS y JavaScript
+- 🎯 Random selection with a spinning animation
+- 🎸 Music-band themed list of names
+- 📱 Works on mobile and desktop
+- ⚡ Zero dependencies — just HTML, CSS and JavaScript
 
-## 🛠️ Cómo modificar los nombres
+## 🛠️ How to change the names
 
-Edita la lista dentro de `index.html` (busca el array de nombres en el bloque `<script>`) y añade o quita los que quieras.
+Edit the list inside `index.html` (look for the names array in the `<script>` block) and add or remove whatever you like.
 
 ---
 
-Hecho con 🎵 para hacer los sprint plannings un poco más divertidos.
+Made with 🎵 to make sprint plannings a little more fun.
