@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { decks, deckById } from './data.js'
+import { decks, deckById, externalLink, fetchImage } from './data.js'
 import Wheel from './components/Wheel.jsx'
+import slackLogo from './icons/slack.svg'
+import spotifyLogo from './icons/spotify.svg'
 
 const SITE_URL = 'https://llinxfood.github.io/sprint-roulette/'
 
 export default function App() {
   const [deckId, setDeckId] = useState('bands')
   const [result, setResult] = useState(null)
+  const [image, setImage] = useState({ url: null, loading: false })
   const [history, setHistory] = useState([])
   const [copied, setCopied] = useState('')
   const wheelRef = useRef(null)
@@ -22,6 +25,17 @@ export default function App() {
   }, [])
   useEffect(() => { window.history.replaceState(null, '', `#deck=${deckId}`) }, [deckId])
 
+  // Imagen del resultado (Wikipedia)
+  useEffect(() => {
+    if (!result) { setImage({ url: null, loading: false }); return }
+    const ctrl = new AbortController()
+    setImage({ url: null, loading: true })
+    fetchImage(result.name, result.deck.hint, ctrl.signal).then(url => {
+      setImage({ url, loading: false })
+    })
+    return () => ctrl.abort()
+  }, [result])
+
   function onResult(name) {
     setResult({ name, deck })
     setHistory(h => [{ name, icon: deck.icon }, ...h].slice(0, 8))
@@ -35,7 +49,7 @@ export default function App() {
 
   const shareText = result ? `🎡 Sprint Roulette picked "${result.name}" (${result.deck.label}) for my next sprint!` : 'Sprint Roulette'
   const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_URL)}`
-  const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + SITE_URL)}`
+  const ext = result ? externalLink(result.deck.id, result.name) : null
 
   const pill = "rounded-full px-3.5 py-2 text-sm font-semibold transition"
 
@@ -69,6 +83,13 @@ export default function App() {
         <div ref={resultRef} className="mt-8">
           {result ? (
             <div className="animate-fade-up mx-auto w-full max-w-xl rounded-3xl border border-line bg-panel/70 p-7 text-center backdrop-blur">
+              {(image.loading || image.url) && (
+                <div className="mx-auto mb-5 h-44 w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-ink-2">
+                  {image.url
+                    ? <img src={image.url} alt={result.name} className="h-full w-full object-cover" />
+                    : <div className="flex h-full w-full items-center justify-center text-sm text-muted">Loading image…</div>}
+                </div>
+              )}
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{result.deck.icon} {result.deck.label}</p>
               <h2 className="mt-2 font-display text-4xl font-bold sm:text-5xl"><span className="grad-text">{result.name}</span></h2>
               <p className="mt-3 text-sm text-muted">Your next sprint name. 🚀</p>
@@ -77,11 +98,18 @@ export default function App() {
                 <button onClick={() => copy(result.name, 'name')} className="rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
                   {copied === 'name' ? '✓ Copied!' : '📋 Copy name'}
                 </button>
+                {ext && (
+                  <a href={ext.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110" style={{ background: '#1DB954' }}>
+                    <img src={spotifyLogo} alt="" className="h-[18px] w-[18px]" /> Spotify
+                  </a>
+                )}
                 <a href={linkedInUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.3H4.6V19h2.5V9.3zM5.85 8.2a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM19.4 19h-2.5v-4.9c0-1.2-.43-2-1.5-2-.82 0-1.3.55-1.52 1.08-.08.19-.1.45-.1.72V19H11.3s.03-8.9 0-9.7h2.5v1.37c.33-.51.92-1.24 2.25-1.24 1.64 0 2.87 1.07 2.87 3.38V19z"/></svg>
                   Share
                 </a>
-                <a href={waUrl} target="_blank" rel="noopener" className="rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">🟢 WhatsApp</a>
+                <button onClick={() => copy(shareText + ' ' + SITE_URL, 'slack')} className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
+                  <img src={slackLogo} alt="" className="h-[18px] w-[18px]" /> {copied === 'slack' ? '✓ Copied!' : 'Slack'}
+                </button>
               </div>
             </div>
           ) : (
@@ -107,7 +135,7 @@ export default function App() {
         <button onClick={() => copy(SITE_URL, 'link')} className="rounded-full border border-line bg-panel px-4 py-2 font-semibold text-mist transition hover:border-indigo/60">
           {copied === 'link' ? '✓ Link copied!' : '🔗 Copy link'}
         </button>
-        <p className="mt-5 opacity-80">Built with ⚡ React + Vite · {decks.length} decks · {decks.reduce((s, d) => s + d.items.length, 0)} options</p>
+        <p className="mt-5 opacity-80">⚡ {decks.length} decks · {decks.reduce((s, d) => s + d.items.length, 0)} options to name your sprint</p>
       </footer>
     </div>
   )

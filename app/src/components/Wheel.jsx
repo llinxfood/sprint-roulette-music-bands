@@ -30,17 +30,19 @@ const Wheel = forwardRef(function Wheel({ items, onResult }, ref) {
       ctx.lineWidth = i === highlight ? 4 : 2
       ctx.stroke()
 
-      ctx.save()
-      ctx.translate(R, R)
-      ctx.rotate(start + arc / 2)
-      ctx.textAlign = 'right'
-      ctx.fillStyle = i === highlight ? '#0b1020' : '#fff'
-      ctx.font = `600 ${Math.max(10, Math.min(16, 360 / n))}px "Inter", sans-serif`
-      let label = items[i]
-      const maxChars = n > 40 ? 22 : 30
-      if (label.length > maxChars) label = label.slice(0, maxChars - 1) + '…'
-      ctx.fillText(label, R - 18, 4)
-      ctx.restore()
+      // Con muchos sectores las etiquetas no caben: dejamos solo el disco de color.
+      if (n <= 50) {
+        ctx.save()
+        ctx.translate(R, R)
+        ctx.rotate(start + arc / 2)
+        ctx.textAlign = 'right'
+        ctx.fillStyle = i === highlight ? '#0b1020' : '#fff'
+        ctx.font = `600 ${Math.max(10, Math.min(16, 360 / n))}px "Inter", sans-serif`
+        let label = items[i]
+        if (label.length > 30) label = label.slice(0, 29) + '…'
+        ctx.fillText(label, R - 18, 4)
+        ctx.restore()
+      }
     }
   }
 
