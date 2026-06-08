@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
 import { decks, deckById, externalLink, fetchImage } from './data.js'
 import Wheel from './components/Wheel.jsx'
+import DiscoBall from './components/DiscoBall.jsx'
 import slackLogo from './icons/slack.svg'
 import spotifyLogo from './icons/spotify.svg'
 
@@ -78,7 +79,19 @@ export default function App() {
 
       {/* WHEEL */}
       <section className="mt-10 w-full">
-        <Wheel ref={wheelRef} items={deck.items} onResult={onResult} />
+        {deck.id === 'bands' ? (
+          <DiscoBall ref={wheelRef} items={deck.items} onResult={onResult} />
+        ) : (
+          <div className="relative mx-auto" style={{ width: 'min(86vw, 520px)', height: 'min(86vw, 520px)' }}>
+            <Wheel ref={wheelRef} items={deck.items} onResult={onResult} />
+            {deck.id === 'games' && (
+              <div className="pointer-events-none absolute inset-0">
+                <div className="pac-ring" />
+                <div className="pac-orbit"><div className="pac" /></div>
+              </div>
+            )}
+          </div>
+        )}
 
         <div ref={resultRef} className="mt-8">
           {result ? (
@@ -107,9 +120,11 @@ export default function App() {
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.3H4.6V19h2.5V9.3zM5.85 8.2a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM19.4 19h-2.5v-4.9c0-1.2-.43-2-1.5-2-.82 0-1.3.55-1.52 1.08-.08.19-.1.45-.1.72V19H11.3s.03-8.9 0-9.7h2.5v1.37c.33-.51.92-1.24 2.25-1.24 1.64 0 2.87 1.07 2.87 3.38V19z"/></svg>
                   Share
                 </a>
-                <button onClick={() => copy(shareText + ' ' + SITE_URL, 'slack')} className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
-                  <img src={slackLogo} alt="" className="h-[18px] w-[18px]" /> {copied === 'slack' ? '✓ Copied!' : 'Slack'}
-                </button>
+                <a href="slack://open" onClick={() => copy(shareText + ' ' + SITE_URL, 'slack')}
+                   className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60"
+                   title="Opens Slack and copies the message to paste">
+                  <img src={slackLogo} alt="" className="h-[18px] w-[18px]" /> {copied === 'slack' ? '✓ Copied! Paste in Slack' : 'Open in Slack'}
+                </a>
               </div>
             </div>
           ) : (
