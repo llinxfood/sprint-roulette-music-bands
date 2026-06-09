@@ -48,7 +48,7 @@ export default function App() {
     if (id === 'volcanoes') {
       // La erupción del volcán (componente Volcano) ya es el efecto; no lanzamos confeti.
     } else if (id === 'stars') {
-      setMeteors(true); setTimeout(() => setMeteors(false), 1900)
+      setMeteors(true); setTimeout(() => setMeteors(false), 2700)
     } else if (id === 'myth') {
       setFlash(true); setTimeout(() => setFlash(false), 700)
       confetti({ particleCount: 110, spread: 90, origin: { y: 0.35 }, colors: ['#ffd23f', '#fff4c2', '#e9c46a', '#ffffff'] })
@@ -90,8 +90,14 @@ export default function App() {
       )}
       {meteors && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-          {Array.from({ length: 7 }).map((_, i) => (
-            <span key={i} className="meteor" style={{ left: `${5 + i * 13}%`, top: `${(i * 9) % 38}%`, animationDelay: `${(i * 0.13).toFixed(2)}s` }} />
+          {Array.from({ length: 18 }).map((_, i) => (
+            <span key={i} className="meteor" style={{
+              left: `${(i * 53) % 100}%`,
+              top: `${(i * 27) % 60}%`,
+              width: `${120 + (i % 4) * 45}px`,
+              animationDelay: `${((i % 7) * 0.11 + (i % 3) * 0.05).toFixed(2)}s`,
+              animationDuration: `${(1.1 + (i % 3) * 0.25).toFixed(2)}s`,
+            }} />
           ))}
         </div>
       )}
