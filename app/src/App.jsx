@@ -83,7 +83,14 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col items-center px-4 pb-16">
-      {flash && <div className="lightning" />}
+      {flash && (
+        <>
+          <div className="flash-soft" />
+          <svg className="bolt" viewBox="0 0 64 200" fill="currentColor" aria-hidden="true">
+            <path d="M38 0 L8 104 H30 L22 200 L60 76 H36 L50 0 Z" />
+          </svg>
+        </>
+      )}
       {/* HERO */}
       <header className="w-full max-w-3xl pt-14 text-center">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.32em] text-cyan">For agile teams & curious minds</p>
