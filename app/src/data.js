@@ -60,7 +60,7 @@ const IMDB_IDS = {
 
 export function externalLink(deckId, item) {
   if (deckId === 'bands')
-    return { kind: 'spotify', label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(item)}` }
+    return { kind: 'spotify', label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(item)}/artists` }
   if (deckId === 'movies') {
     const id = IMDB_IDS[item]
     const href = id ? `https://www.imdb.com/title/${id}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(item)}&s=tt`
