@@ -40,9 +40,15 @@ export default function App() {
 
   function celebrate(id) {
     if (id === 'volcanoes') {
-      const colors = ['#ff3b00', '#ff6a00', '#ff9a00', '#ffd23f', '#7a1500']
-      confetti({ particleCount: 90, spread: 75, angle: 90, startVelocity: 62, origin: { y: 1 }, colors, scalar: 1.1, ticks: 220 })
-      confetti({ particleCount: 70, spread: 130, angle: 270, startVelocity: 22, gravity: 1.3, origin: { x: 0.5, y: 0 }, colors, scalar: 1.2, ticks: 200 })
+      const colors = ['#ff2200', '#ff5500', '#ff8800', '#ffbb00', '#ffd23f', '#5a0f00']
+      // chorro grande de erupción desde abajo
+      confetti({ particleCount: 150, spread: 100, angle: 90, startVelocity: 72, origin: { x: 0.5, y: 1 }, colors, scalar: 1.25, ticks: 280, shapes: ['circle'] })
+      // lava cayendo de forma sostenida ~1,5 s
+      const end = Date.now() + 1500
+      ;(function rain() {
+        confetti({ particleCount: 10, spread: 70, angle: 270, startVelocity: 18, gravity: 1.4, origin: { x: Math.random(), y: -0.05 }, colors, scalar: 1.3, ticks: 180, shapes: ['circle'] })
+        if (Date.now() < end) requestAnimationFrame(rain)
+      })()
     } else if (id === 'stars') {
       confetti({ shapes: ['star'], particleCount: 70, spread: 110, startVelocity: 30, scalar: 1.3, origin: { y: 0.4 }, colors: ['#ffffff', '#ffd23f', '#22d3ee', '#a78bfa'] })
       confetti({ shapes: ['star'], particleCount: 40, spread: 140, startVelocity: 18, gravity: 0.6, scalar: 1, origin: { y: 0 }, colors: ['#ffffff', '#ffd23f'] })
