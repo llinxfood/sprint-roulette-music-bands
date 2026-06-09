@@ -90,13 +90,13 @@ export default function App() {
       )}
       {meteors && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-          {Array.from({ length: 18 }).map((_, i) => (
+          {Array.from({ length: 36 }).map((_, i) => (
             <span key={i} className="meteor" style={{
-              left: `${(i * 53) % 100}%`,
-              top: `${(i * 27) % 60}%`,
-              width: `${120 + (i % 4) * 45}px`,
-              animationDelay: `${((i % 7) * 0.11 + (i % 3) * 0.05).toFixed(2)}s`,
-              animationDuration: `${(1.1 + (i % 3) * 0.25).toFixed(2)}s`,
+              left: `${(i * 37) % 100}%`,
+              top: `${(i * 23) % 70}%`,
+              width: `${110 + (i % 5) * 40}px`,
+              animationDelay: `${((i % 11) * 0.09 + (i % 4) * 0.04).toFixed(2)}s`,
+              animationDuration: `${(1.05 + (i % 4) * 0.22).toFixed(2)}s`,
             }} />
           ))}
         </div>
