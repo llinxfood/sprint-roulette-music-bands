@@ -28,31 +28,49 @@ const Volcano = forwardRef(function Volcano({ items, onResult }, ref) {
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill()
       }
 
-      // montaña
-      const grd = ctx.createLinearGradient(0, cy, 0, H)
-      grd.addColorStop(0, '#6b5240'); grd.addColorStop(0.5, '#4a382c'); grd.addColorStop(1, '#2a1d15')
-      ctx.fillStyle = grd
-      ctx.beginPath()
-      ctx.moveTo(cx - 26, cy)
-      ctx.lineTo(W * 0.08, H * 0.95)
-      ctx.lineTo(W * 0.92, H * 0.95)
-      ctx.lineTo(cx + 26, cy)
-      ctx.closePath(); ctx.fill()
-      // contorno cálido para que resalte sobre el fondo
-      ctx.strokeStyle = 'rgba(255,150,80,.45)'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'
-      ctx.beginPath(); ctx.moveTo(cx - 26, cy); ctx.lineTo(W * 0.08, H * 0.95); ctx.moveTo(cx + 26, cy); ctx.lineTo(W * 0.92, H * 0.95); ctx.stroke()
-      // coladas de lava en la ladera
-      ctx.strokeStyle = 'rgba(255,90,0,.5)'; ctx.lineWidth = 3
-      ctx.beginPath(); ctx.moveTo(cx - 6, cy + 4); ctx.lineTo(cx - 40, H * 0.78); ctx.stroke()
-      ctx.beginPath(); ctx.moveTo(cx + 8, cy + 4); ctx.lineTo(cx + 34, H * 0.7); ctx.stroke()
+      // base/sombra del suelo
+      const base = ctx.createRadialGradient(cx, H * 0.93, 10, cx, H * 0.93, W * 0.5)
+      base.addColorStop(0, 'rgba(0,0,0,.45)'); base.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = base
+      ctx.beginPath(); ctx.ellipse(cx, H * 0.93, W * 0.46, 26, 0, 0, Math.PI * 2); ctx.fill()
 
-      // resplandor del cráter
+      // montaña: perfil cóncavo de estratovolcán
+      ctx.lineJoin = 'round'
+      const g2 = ctx.createLinearGradient(W * 0.18, cy, W * 0.86, H)
+      g2.addColorStop(0, '#7a5f49'); g2.addColorStop(0.45, '#4f3c2e'); g2.addColorStop(1, '#231811')
+      ctx.fillStyle = g2
+      ctx.beginPath()
+      ctx.moveTo(cx - 40, cy)                                       // borde cráter izq
+      ctx.bezierCurveTo(cx - 78, cy + 100, 100, H * 0.80, 24, H * 0.95)   // ladera izq cóncava
+      ctx.quadraticCurveTo(cx, H * 1.0, W - 24, H * 0.95)           // base curva
+      ctx.bezierCurveTo(W - 100, H * 0.80, cx + 78, cy + 100, cx + 40, cy) // ladera dcha cóncava
+      ctx.quadraticCurveTo(cx, cy + 18, cx - 40, cy)               // cráter hundido
+      ctx.closePath(); ctx.fill()
+
+      // crestas/textura
+      ctx.strokeStyle = 'rgba(0,0,0,.20)'; ctx.lineWidth = 2
+      ctx.beginPath(); ctx.moveTo(cx - 12, cy + 22); ctx.bezierCurveTo(cx - 34, cy + 150, 120, H * 0.8, 90, H * 0.92); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(cx + 16, cy + 22); ctx.bezierCurveTo(cx + 46, cy + 160, W - 120, H * 0.8, W - 95, H * 0.92); ctx.stroke()
+      // luz en la ladera izquierda
+      ctx.strokeStyle = 'rgba(255,225,190,.12)'; ctx.lineWidth = 6
+      ctx.beginPath(); ctx.moveTo(cx - 30, cy + 10); ctx.bezierCurveTo(cx - 64, cy + 110, 110, H * 0.8, 40, H * 0.93); ctx.stroke()
+
+      // borde del cráter (cálido)
+      ctx.strokeStyle = 'rgba(255,150,80,.5)'; ctx.lineWidth = 2.5
+      ctx.beginPath(); ctx.moveTo(cx - 40, cy); ctx.quadraticCurveTo(cx, cy + 18, cx + 40, cy); ctx.stroke()
+
+      // coladas de lava por las laderas
+      ctx.strokeStyle = 'rgba(255,90,0,.5)'; ctx.lineWidth = 3
+      ctx.beginPath(); ctx.moveTo(cx - 4, cy + 12); ctx.bezierCurveTo(cx - 22, cy + 130, 80, H * 0.78, 70, H * 0.92); ctx.stroke()
+      ctx.beginPath(); ctx.moveTo(cx + 10, cy + 12); ctx.bezierCurveTo(cx + 30, cy + 150, W - 110, H * 0.8, W - 120, H * 0.92); ctx.stroke()
+
+      // resplandor del cráter (en el hueco)
       const pulse = 0.55 + 0.45 * Math.sin(t * 0.12)
-      const cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 46)
-      cg.addColorStop(0, `rgba(255,${150 + pulse * 70 | 0},40,${0.55 + 0.35 * pulse})`)
+      const cg = ctx.createRadialGradient(cx, cy + 8, 2, cx, cy + 8, 48)
+      cg.addColorStop(0, `rgba(255,${150 + pulse * 70 | 0},40,${0.6 + 0.35 * pulse})`)
       cg.addColorStop(1, 'rgba(255,70,0,0)')
       ctx.fillStyle = cg
-      ctx.beginPath(); ctx.ellipse(cx, cy, 30, 12, 0, 0, Math.PI * 2); ctx.fill()
+      ctx.beginPath(); ctx.ellipse(cx, cy + 8, 32, 13, 0, 0, Math.PI * 2); ctx.fill()
 
       // generar lava + humo mientras erupciona
       if (st.current.spawn > 0) {
