@@ -70,7 +70,9 @@ export function externalLink(deckId, item) {
     return { kind: 'goodreads', label: 'Find on Goodreads', href: `https://www.goodreads.com/search?q=${encodeURIComponent(item)}` }
   if (deckId === 'capitals')
     return { kind: 'maps', label: 'Open in Maps', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item)}` }
-  return null
+  // resto de barajas → Wikipedia (con la pista para desambiguar)
+  const hint = (deckById(deckId).hint || '').trim()
+  return { kind: 'wikipedia', label: 'Read on Wikipedia', href: `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent((item + ' ' + hint).trim())}` }
 }
 
 // Imagen representativa desde Wikipedia (sin clave, con CORS).
