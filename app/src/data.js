@@ -46,13 +46,30 @@ export const decks = [
 export const deckById = id => decks.find(d => d.id === id) || decks[0]
 
 // Enlace externo opcional según la baraja (sin API/claves).
+// IDs de IMDb para enlace directo a la ficha de cada peli.
+const IMDB_IDS = {
+  'Inception': 'tt1375666', 'Matrix': 'tt0133093', 'Interstellar': 'tt0816692',
+  'Gladiator': 'tt0172495', 'Casablanca': 'tt0034583', 'Goodfellas': 'tt0099685',
+  'Whiplash': 'tt2582802', 'Parasite': 'tt6751668', 'Alien': 'tt0078748',
+  'Akira': 'tt0094625', 'Metropolis': 'tt0017136', 'Amélie': 'tt0211915',
+  'Drive': 'tt0780504', 'Dune': 'tt1160419', 'Arrival': 'tt2543164',
+  'Memento': 'tt0209144', 'Coco': 'tt2380307', 'Up': 'tt1049413',
+  'Spirited Away': 'tt0245429', 'Blade Runner': 'tt0083658', 'Jaws': 'tt0073195',
+  'Fargo': 'tt0116282', 'Rashomon': 'tt0042876', 'Brazil': 'tt0088846',
+}
+
 export function externalLink(deckId, item) {
   if (deckId === 'bands')
     return { kind: 'spotify', label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(item)}` }
-  if (deckId === 'movies')
-    return { kind: 'imdb', label: 'View on IMDb', href: `https://www.imdb.com/find/?q=${encodeURIComponent(item)}&s=tt` }
+  if (deckId === 'movies') {
+    const id = IMDB_IDS[item]
+    const href = id ? `https://www.imdb.com/title/${id}/` : `https://www.imdb.com/find/?q=${encodeURIComponent(item)}&s=tt`
+    return { kind: 'imdb', label: 'View on IMDb', href }
+  }
   if (deckId === 'books')
     return { kind: 'goodreads', label: 'Find on Goodreads', href: `https://www.goodreads.com/search?q=${encodeURIComponent(item)}` }
+  if (deckId === 'capitals')
+    return { kind: 'maps', label: 'Open in Maps', href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item)}` }
   return null
 }
 

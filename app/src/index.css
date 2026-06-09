@@ -57,10 +57,10 @@ body {
     0 16px 46px rgba(0,0,0,.55),
     0 0 80px rgba(99,102,241,.5),
     0 0 120px rgba(34,211,238,.25);
-  animation: disco-pan 7s linear infinite;
+  animation: disco-pan 2.8s linear infinite;
   cursor: pointer;
 }
-.disco-ball.spinning { animation-duration: .4s; }
+.disco-ball.spinning { animation-duration: .25s; }
 @keyframes disco-pan {
   from { background-position: 0 0, 0 0, 0 0; }
   to   { background-position: 0 0, 0 0, 18px 0; }
@@ -81,6 +81,11 @@ body {
   0%,100% { clip-path: polygon(100% 32%, 45% 50%, 100% 68%, 100% 100%, 0 100%, 0 0, 100% 0); }
   50%     { clip-path: polygon(100% 50%, 45% 50%, 100% 50%, 100% 100%, 0 100%, 0 0, 100% 0); }
 }
+
+/* 🏎️ Coche dando vueltas (Car Models) */
+.track-ring { position: absolute; inset: -16px; border-radius: 50%; border: 4px dashed rgba(231,236,246,.35); }
+.car-orbit { position: absolute; inset: -24px; animation: pac-orbit 4.5s linear infinite; }
+.car { position: absolute; top: -16px; left: 50%; margin-left: -16px; font-size: 30px; line-height: 1; transform: rotate(180deg); filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
 
 /* ⚡ Relámpago (Greek Myth) */
 .flash-soft { position: fixed; inset: 0; z-index: 50; pointer-events: none;

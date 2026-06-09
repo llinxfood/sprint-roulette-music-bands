@@ -5,6 +5,7 @@ import Wheel from './components/Wheel.jsx'
 import DiscoBall from './components/DiscoBall.jsx'
 import slackLogo from './icons/slack.svg'
 import spotifyLogo from './icons/spotify.svg'
+import mapsLogo from './icons/googlemaps.svg'
 
 const SITE_URL = 'https://llinxfood.github.io/sprint-roulette/'
 
@@ -125,6 +126,12 @@ export default function App() {
                 <div className="pac-orbit"><div className="pac" /></div>
               </div>
             )}
+            {deck.id === 'cars' && (
+              <div className="pointer-events-none absolute inset-0">
+                <div className="track-ring" />
+                <div className="car-orbit"><div className="car">🏎️</div></div>
+              </div>
+            )}
           </div>
         )}
 
@@ -159,6 +166,11 @@ export default function App() {
                 {ext && ext.kind === 'goodreads' && (
                   <a href={ext.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110" style={{ background: '#553b08' }}>
                     📖 Goodreads
+                  </a>
+                )}
+                {ext && ext.kind === 'maps' && (
+                  <a href={ext.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
+                    <img src={mapsLogo} alt="" className="h-[18px] w-[18px]" /> Google Maps
                   </a>
                 )}
                 <a href={linkedInUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
