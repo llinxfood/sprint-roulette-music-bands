@@ -37,10 +37,19 @@ export default function App() {
     return () => ctrl.abort()
   }, [result])
 
+  function eruptLava() {
+    const colors = ['#ff3b00', '#ff6a00', '#ff9a00', '#ffd23f', '#7a1500']
+    // erupción hacia arriba
+    confetti({ particleCount: 90, spread: 75, angle: 90, startVelocity: 62, origin: { y: 1 }, colors, scalar: 1.1, ticks: 220 })
+    // lava cayendo desde arriba
+    confetti({ particleCount: 70, spread: 130, angle: 270, startVelocity: 22, gravity: 1.3, origin: { x: 0.5, y: 0 }, colors, scalar: 1.2, ticks: 200 })
+  }
+
   function onResult(name) {
     setResult({ name, deck })
     setHistory(h => [{ name, icon: deck.icon }, ...h].slice(0, 8))
-    confetti({ particleCount: 130, spread: 80, origin: { y: 0.35 }, colors: ['#818cf8', '#22d3ee', '#a78bfa', '#e879f9'] })
+    if (deck.id === 'volcanoes') eruptLava()
+    else confetti({ particleCount: 130, spread: 80, origin: { y: 0.35 }, colors: ['#818cf8', '#22d3ee', '#a78bfa', '#e879f9'] })
     resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
@@ -111,9 +120,14 @@ export default function App() {
                 <button onClick={() => copy(result.name, 'name')} className="rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">
                   {copied === 'name' ? '✓ Copied!' : '📋 Copy name'}
                 </button>
-                {ext && (
+                {ext && ext.kind === 'spotify' && (
                   <a href={ext.href} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110" style={{ background: '#1DB954' }}>
                     <img src={spotifyLogo} alt="" className="h-[18px] w-[18px]" /> Spotify
+                  </a>
+                )}
+                {ext && ext.kind === 'imdb' && (
+                  <a href={ext.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-extrabold text-black transition hover:brightness-110" style={{ background: '#f5c518' }}>
+                    <span className="rounded-sm bg-black px-1 text-[11px] font-extrabold text-[#f5c518]">IMDb</span> View
                   </a>
                 )}
                 <a href={linkedInUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60">

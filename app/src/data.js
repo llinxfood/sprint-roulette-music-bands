@@ -49,6 +49,8 @@ export const deckById = id => decks.find(d => d.id === id) || decks[0]
 export function externalLink(deckId, item) {
   if (deckId === 'bands')
     return { kind: 'spotify', label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(item)}` }
+  if (deckId === 'movies')
+    return { kind: 'imdb', label: 'View on IMDb', href: `https://www.imdb.com/find/?q=${encodeURIComponent(item)}&s=tt` }
   return null
 }
 
