@@ -31,17 +31,17 @@ const Wheel = forwardRef(function Wheel({ items, onResult, colors }, ref) {
       ctx.lineWidth = i === highlight ? 4 : 2
       ctx.stroke()
 
-      // Con muchos sectores las etiquetas no caben: dejamos solo el disco de color.
-      if (n <= 50) {
+      // Solo ocultamos etiquetas cuando hay demasiados sectores (p.ej. 184 bandas).
+      if (n <= 80) {
         ctx.save()
         ctx.translate(R, R)
         ctx.rotate(start + arc / 2)
         ctx.textAlign = 'right'
         ctx.fillStyle = i === highlight ? '#0b1020' : '#fff'
-        ctx.font = `600 ${Math.max(10, Math.min(16, 360 / n))}px "Inter", sans-serif`
+        ctx.font = `600 ${Math.max(7, Math.min(15, 480 / n))}px "Inter", sans-serif`
         let label = items[i]
         if (label.length > 30) label = label.slice(0, 29) + '…'
-        ctx.fillText(label, R - 18, 4)
+        ctx.fillText(label, R - 16, 4)
         ctx.restore()
       }
     }
@@ -81,6 +81,7 @@ const Wheel = forwardRef(function Wheel({ items, onResult, colors }, ref) {
         style={{ width: 0, height: 0, borderLeft: '20px solid transparent', borderRight: '20px solid transparent', borderTop: '38px solid #22d3ee', filter: 'drop-shadow(0 3px 6px rgba(0,0,0,.6))' }} />
       <canvas ref={canvasRef} width={700} height={700} className="w-full h-full rounded-full wheel-spin"
         style={{ transform: `rotate(${rotation}deg)`, boxShadow: '0 0 0 8px rgba(255,255,255,.05), 0 0 0 16px rgba(34,211,238,.10), 0 24px 70px rgba(99,102,241,.35)' }} />
+      <div className="wheel-gloss absolute inset-0 rounded-full" aria-hidden="true" />
       <button onClick={spin} disabled={spinning}
         className="grad-btn absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 grid place-items-center rounded-full font-display font-bold transition active:scale-95 disabled:opacity-80"
         style={{ width: 100, height: 100, border: '5px solid #0b1020', fontSize: '1.05rem', letterSpacing: '.04em', boxShadow: '0 10px 30px rgba(34,211,238,.45)', cursor: spinning ? 'not-allowed' : 'pointer' }}>

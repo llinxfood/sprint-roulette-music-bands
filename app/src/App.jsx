@@ -3,6 +3,7 @@ import confetti from 'canvas-confetti'
 import { decks, deckById, externalLink, fetchMedia } from './data.js'
 import Wheel from './components/Wheel.jsx'
 import DiscoBall from './components/DiscoBall.jsx'
+import Volcano from './components/Volcano.jsx'
 import slackLogo from './icons/slack.svg'
 import spotifyLogo from './icons/spotify.svg'
 import mapsLogo from './icons/googlemaps.svg'
@@ -44,15 +45,7 @@ export default function App() {
 
   function celebrate(id) {
     if (id === 'volcanoes') {
-      const colors = ['#ff2200', '#ff5500', '#ff8800', '#ffbb00', '#ffd23f', '#5a0f00']
-      // chorro grande de erupción desde abajo
-      confetti({ particleCount: 150, spread: 100, angle: 90, startVelocity: 72, origin: { x: 0.5, y: 1 }, colors, scalar: 1.25, ticks: 280, shapes: ['circle'] })
-      // lava cayendo de forma sostenida ~1,5 s
-      const end = Date.now() + 1500
-      ;(function rain() {
-        confetti({ particleCount: 10, spread: 70, angle: 270, startVelocity: 18, gravity: 1.4, origin: { x: Math.random(), y: -0.05 }, colors, scalar: 1.3, ticks: 180, shapes: ['circle'] })
-        if (Date.now() < end) requestAnimationFrame(rain)
-      })()
+      // La erupción del volcán (componente Volcano) ya es el efecto; no lanzamos confeti.
     } else if (id === 'stars') {
       confetti({ shapes: ['star'], particleCount: 70, spread: 110, startVelocity: 30, scalar: 1.3, origin: { y: 0.4 }, colors: ['#ffffff', '#ffd23f', '#22d3ee', '#a78bfa'] })
       confetti({ shapes: ['star'], particleCount: 40, spread: 140, startVelocity: 18, gravity: 0.6, scalar: 1, origin: { y: 0 }, colors: ['#ffffff', '#ffd23f'] })
@@ -120,6 +113,8 @@ export default function App() {
       <section className="mt-10 w-full">
         {deck.id === 'bands' ? (
           <DiscoBall ref={wheelRef} items={deck.items} onResult={onResult} />
+        ) : deck.id === 'volcanoes' ? (
+          <Volcano ref={wheelRef} items={deck.items} onResult={onResult} />
         ) : (
           <div className="relative mx-auto" style={{ width: 'min(86vw, 520px)', height: 'min(86vw, 520px)' }}>
             <Wheel ref={wheelRef} items={deck.items} onResult={onResult} colors={deck.colors} />
@@ -191,11 +186,11 @@ export default function App() {
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7.1 9.3H4.6V19h2.5V9.3zM5.85 8.2a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM19.4 19h-2.5v-4.9c0-1.2-.43-2-1.5-2-.82 0-1.3.55-1.52 1.08-.08.19-.1.45-.1.72V19H11.3s.03-8.9 0-9.7h2.5v1.37c.33-.51.92-1.24 2.25-1.24 1.64 0 2.87 1.07 2.87 3.38V19z"/></svg>
                   Share
                 </a>
-                <a href="slack://open" onClick={() => copy(shareText + ' ' + SITE_URL, 'slack')}
+                <button onClick={() => copy(shareText + ' ' + SITE_URL, 'slack')}
                    className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-bold text-mist transition hover:border-indigo/60"
-                   title="Opens Slack and copies the message to paste">
-                  <img src={slackLogo} alt="" className="h-[18px] w-[18px]" /> {copied === 'slack' ? '✓ Copied! Paste in Slack' : 'Open in Slack'}
-                </a>
+                   title="Copies the message so you can paste it in Slack">
+                  <img src={slackLogo} alt="" className="h-[18px] w-[18px]" /> {copied === 'slack' ? '✓ Copied — paste in Slack!' : 'Copy for Slack'}
+                </button>
               </div>
             </div>
           ) : (
