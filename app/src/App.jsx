@@ -36,7 +36,7 @@ export default function App() {
     if (!result) { setImage({ url: null, loading: false }); return }
     const ctrl = new AbortController()
     setImage({ url: null, loading: true })
-    fetchImage(result.name, result.deck.hint, ctrl.signal).then(url => {
+    fetchImage(result.name, result.deck, ctrl.signal).then(url => {
       setImage({ url, loading: false })
     })
     return () => ctrl.abort()
