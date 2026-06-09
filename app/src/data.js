@@ -7,38 +7,47 @@ export const decks = [
   },
   {
     id: 'cars', label: 'Car Models', icon: '🏎️', hint: 'car',
+    colors: ['#c0392b', '#2c3e50', '#566573', '#e67e22', '#922b21', '#1c2833'],
     items: ['Mustang','Corvette','Countach','Testarossa','Miura','Diablo','Carrera','Cayman','Defender','Wrangler','Beetle','Supra','Skyline','Impreza','Charger','Camaro','Challenger','Stratos','Integrale','Quattro','Espada','Daytona','Roadster','Veyron','Huracán','Aventador','Gallardo','Murciélago','GT-R','RX-7','Miata','F40','458 Italia','488 GTB','DB5','DB11','Vantage','Continental','Phantom','Panamera','Macan','Bronco','Land Cruiser','Golf GTI','Type R','Model S','Cybertruck','Mini Cooper','Esprit','Elise','Mulsanne','Vanquish','911 Turbo','Huayra'],
   },
   {
     id: 'toys90', label: "'90s Toys", icon: '🧸', hint: 'toy',
+    colors: ['#ff3fa4', '#00b4d8', '#8338ec', '#ff6b35', '#3a86ff', '#06d6a0'],
     items: ['Tamagotchi','Furby','Game Boy','Beanie Baby','Pog','Polly Pocket','Super Soaker','Buzz Lightyear','Tickle Me Elmo','Yo-Yo','Slinky','Lego','Nerf','Skip-It','Pokémon','Sky Dancer','Bop It','Etch A Sketch','Stretch Armstrong','Troll Doll','Mr. Potato Head','Hot Wheels','Razor Scooter','Spirograph','Gak','Moon Shoes','Creepy Crawlers','Easy-Bake Oven','View-Master','Lite-Brite','Operation','Simon','Speak & Spell','Koosh','Micro Machines','Talkboy','Mighty Max','Tech Deck','Power Rangers','Teddy Ruxpin',"K'Nex",'Crossfire','Pretty Pretty Princess','Dream Phone','Mouse Trap','Hungry Hippos','Lincoln Logs','Tinkertoy','Play-Doh'],
   },
   {
     id: 'capitals', label: 'World Capitals', icon: '🌍', hint: 'capital city',
+    colors: ['#2a9d8f', '#264653', '#457b9d', '#e76f51', '#1d3557', '#6a994e'],
     items: ['Tokyo','Reykjavik','Nairobi','Lima','Oslo','Cairo','Hanoi','Lisbon','Vienna','Helsinki','Ottawa','Canberra','Brasília','Wellington','Athens','Dublin','Prague','Budapest','Santiago','Bangkok','Amman','Kigali','Tallinn','Quito','Madrid','Paris','Rome','Berlin','Stockholm','Copenhagen','Warsaw','Bucharest','Belgrade','Zagreb','Bratislava','Riga','Vilnius','Bern','Brussels','Amsterdam','Seoul','Beijing','Jakarta','Manila','Kathmandu','Colombo','Ulaanbaatar','Astana','Tbilisi','Yerevan','Baku','Tehran','Rabat','Accra','Dakar','Addis Ababa','Havana','Bogotá','Buenos Aires','Montevideo'],
   },
   {
     id: 'movies', label: 'Movies', icon: '🎬', hint: 'film',
+    colors: ['#7b1113', '#1b1b2f', '#b8860b', '#2c2c44', '#5c0a14', '#3a3a5a'],
     items: ['Inception','Matrix','Interstellar','Gladiator','Casablanca','Goodfellas','Whiplash','Parasite','Alien','Akira','Metropolis','Amélie','Drive','Dune','Arrival','Memento','Coco','Up','Spirited Away','Blade Runner','Jaws','Fargo','Rashomon','Brazil','Pulp Fiction','The Godfather','Vertigo','Psycho','Se7en','Fight Club','Oldboy','Chinatown','Apocalypse Now','Taxi Driver','The Shining','2001: A Space Odyssey','Citizen Kane','La La Land','Her','Joker','Tenet','Sicario','No Country for Old Men','There Will Be Blood','The Dark Knight','Heat','Mad Max','WALL·E','Ratatouille','Toy Story'],
   },
   {
     id: 'books', label: 'Books', icon: '📚', hint: 'novel',
+    colors: ['#6f4e37', '#2d4739', '#7b2d26', '#4a3f35', '#3e5641', '#8a5a44'],
     items: ['Dune','1984','Hyperion','Foundation','Neuromancer','Fahrenheit 451','Solaris','Frankenstein','Dracula','Ulysses','Moby Dick','Catch-22','Slaughterhouse-Five','Snow Crash','Beloved','Middlemarch','Persepolis','Lolita','Dubliners','Cosmos','Sapiens','Watchmen','Kindred','Recursion','The Hobbit','Brave New World','The Road','Blindness','Never Let Me Go','A Wizard of Earthsea','American Gods','Good Omens','House of Leaves','Cloud Atlas','The Name of the Wind','Mistborn','The Three-Body Problem','Annihilation','Station Eleven','Project Hail Mary','Klara and the Sun','Pride and Prejudice','Crime and Punishment','The Stranger','One Hundred Years of Solitude','The Bell Jar','Slaughterhouse','Dune Messiah'],
   },
   {
     id: 'games', label: 'Retro Games', icon: '🎮', hint: 'video game',
+    colors: ['#e63946', '#1982c4', '#6a4c93', '#06a77d', '#ff595e', '#3f37c9'],
     items: ['Tetris','Pac-Man','Doom','Zelda','Metroid','Sonic','Mega Man','Castlevania','Pong','Galaga','Donkey Kong','Street Fighter','Mortal Kombat','Contra','Pitfall','Asteroids','Centipede','Bomberman','Frogger','Tron','Gauntlet','Defender','Q*bert','Dig Dug','Space Invaders','Out Run','Bubble Bobble','Arkanoid','Joust','Spy Hunter','Paperboy','Double Dragon','Final Fight','Golden Axe','R-Type','Gradius','Ghosts ’n Goblins','Punch-Out','Excitebike','Duck Hunt','Missile Command','Tempest','Breakout','Dragon’s Lair','Ms. Pac-Man','Burgertime','Elevator Action','Rampage'],
   },
   {
     id: 'myth', label: 'Greek Myth', icon: '🏛️', hint: 'Greek mythology',
+    colors: ['#b5862b', '#2c3e6b', '#9c6b3f', '#3d4a6b', '#7a5c2e', '#22304f'],
     items: ['Zeus','Athena','Apollo','Artemis','Hermes','Poseidon','Hades','Ares','Hera','Hephaestus','Dionysus','Atlas','Prometheus','Icarus','Perseus','Theseus','Achilles','Odysseus','Medusa','Hydra','Cerberus','Pegasus','Chimera','Phoenix','Cronus','Gaia','Helios','Selene','Eos','Nike','Pan','Eros','Persephone','Demeter','Hestia','Nemesis','Hypnos','Charon','Minotaur','Cyclops','Siren','Sphinx','Centaur','Triton','Narcissus','Orpheus','Heracles','Hecate'],
   },
   {
     id: 'stars', label: 'Constellations', icon: '✨', hint: 'constellation',
+    colors: ['#3a0ca3', '#4361ee', '#7209b7', '#4895ef', '#3f37c9', '#560bad'],
     items: ['Orion','Lyra','Cassiopeia','Andromeda','Draco','Pegasus','Phoenix','Aquila','Cygnus','Vega','Sirius','Polaris','Centaurus','Perseus','Hercules','Pavo','Corvus','Lupus','Carina','Hydra','Auriga','Cetus','Pyxis','Aries','Leo','Taurus','Gemini','Cancer','Virgo','Libra','Scorpius','Sagittarius','Capricornus','Aquarius','Pisces','Ursa Major','Ursa Minor','Boötes','Ophiuchus','Crux','Vela','Puppis','Monoceros','Lepus','Delphinus','Lacerta','Lynx','Triangulum'],
   },
   {
     id: 'volcanoes', label: 'Volcanoes', icon: '🌋', hint: 'volcano',
+    colors: ['#9b1d0f', '#e25822', '#f5811f', '#5a1a0a', '#c43e1c', '#7a2410'],
     items: ['Vesuvius','Etna','Krakatoa','Mount Fuji','Kilimanjaro','Stromboli','Cotopaxi','Pinatubo','Hekla','Eyjafjallajökull','Mauna Loa','Erebus','Teide','Popocatépetl','Tambora','Santorini','Ruapehu','Sakurajima','Nyiragongo','Taal','Mount Pelée','Mount Rainier','Mount Shasta','Vulcano','Kilauea','Mount St. Helens','Mount Hood','Mount Baker','Yellowstone','Crater Lake','Villarrica','Calbuco','Chaitén','Lascar','El Misti','Nevado del Ruiz','Galeras','Arenal','Poás','Fuego','Pacaya','Colima','Paricutín','Aso','Unzen','Ontake','Merapi','Bromo','Semeru','Agung','Rinjani','Mayon','Whakaari','Tongariro','Erta Ale','Ol Doinyo Lengai','Fogo','Katla','Grímsvötn','Askja'],
   },
 ]
@@ -96,21 +105,30 @@ async function wikiImage(query, signal) {
   } catch { return null }
 }
 
-// Portada musical desde la API de iTunes (gratis, con CORS) — para bandas.
-async function itunesImage(term, signal) {
+// iTunes (gratis, con CORS): busca canciones POR ARTISTA → portada correcta + preview de 30s.
+async function itunesMedia(term, signal) {
   try {
-    const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=album&limit=1`, { signal })
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&attribute=artistTerm&limit=6`
+    const res = await fetch(url, { signal })
     const data = await res.json()
-    const art = data?.results?.[0]?.artworkUrl100
-    return art ? art.replace('100x100bb', '600x600bb') : null
+    const list = data?.results || []
+    const r = list.find(x => x.previewUrl) || list[0]
+    if (!r) return null
+    return {
+      image: (r.artworkUrl100 || '').replace('100x100bb', '600x600bb') || null,
+      preview: r.previewUrl || null,
+      track: r.trackName || null,
+      artist: r.artistName || null,
+    }
   } catch { return null }
 }
 
-// Imagen del resultado según la baraja.
-export async function fetchImage(item, deck, signal) {
+// Media del resultado según la baraja: { image, preview?, track? }
+export async function fetchMedia(item, deck, signal) {
   if (deck.id === 'bands') {
-    const cover = await itunesImage(item, signal)
-    if (cover) return cover
+    const m = await itunesMedia(item, signal)
+    if (m && m.image) return m
   }
-  return wikiImage(`${item} ${deck.hint || ''}`.trim(), signal)
+  const image = await wikiImage(`${item} ${deck.hint || ''}`.trim(), signal)
+  return { image }
 }

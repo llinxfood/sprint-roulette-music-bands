@@ -130,8 +130,8 @@ const DiscoBall = forwardRef(function DiscoBall({ items, onResult }, ref) {
 
       <button
         onClick={spin} disabled={spinning}
-        className="grad-btn absolute left-1/2 z-20 grid -translate-x-1/2 place-items-center rounded-full font-display font-bold transition active:scale-95 disabled:opacity-80"
-        style={{ top: '50%', transform: 'translate(-50%, -50%)', width: 92, height: 92, border: '5px solid #0b1020', fontSize: '1rem', letterSpacing: '.04em', boxShadow: '0 10px 30px rgba(34,211,238,.5)', cursor: spinning ? 'not-allowed' : 'pointer' }}
+        className="grad-btn absolute bottom-0 left-1/2 z-20 -translate-x-1/2 rounded-full font-display font-bold transition active:scale-95 disabled:opacity-80"
+        style={{ padding: '12px 38px', fontSize: '1.05rem', letterSpacing: '.06em', boxShadow: '0 10px 30px rgba(34,211,238,.5)', cursor: spinning ? 'not-allowed' : 'pointer' }}
       >
         {spinning ? '…' : 'SPIN'}
       </button>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { decks, deckById, externalLink, fetchImage } from './data.js'
+import { decks, deckById, externalLink, fetchMedia } from './data.js'
 import Wheel from './components/Wheel.jsx'
 import DiscoBall from './components/DiscoBall.jsx'
 import slackLogo from './icons/slack.svg'
@@ -12,7 +12,7 @@ const SITE_URL = 'https://llinxfood.github.io/sprint-roulette/'
 export default function App() {
   const [deckId, setDeckId] = useState('bands')
   const [result, setResult] = useState(null)
-  const [image, setImage] = useState({ url: null, loading: false })
+  const [media, setMedia] = useState({ loading: false, image: null, preview: null, track: null })
   const [history, setHistory] = useState([])
   const [copied, setCopied] = useState('')
   const [flash, setFlash] = useState(false)
@@ -31,13 +31,13 @@ export default function App() {
     setResult(null)   // al cambiar de baraja, oculta el resultado anterior
   }, [deckId])
 
-  // Imagen del resultado (Wikipedia)
+  // Media del resultado (imagen + preview)
   useEffect(() => {
-    if (!result) { setImage({ url: null, loading: false }); return }
+    if (!result) { setMedia({ loading: false, image: null, preview: null, track: null }); return }
     const ctrl = new AbortController()
-    setImage({ url: null, loading: true })
-    fetchImage(result.name, result.deck, ctrl.signal).then(url => {
-      setImage({ url, loading: false })
+    setMedia({ loading: true, image: null, preview: null, track: null })
+    fetchMedia(result.name, result.deck, ctrl.signal).then(m => {
+      setMedia({ loading: false, image: m?.image || null, preview: m?.preview || null, track: m?.track || null })
     })
     return () => ctrl.abort()
   }, [result])
@@ -122,7 +122,7 @@ export default function App() {
           <DiscoBall ref={wheelRef} items={deck.items} onResult={onResult} />
         ) : (
           <div className="relative mx-auto" style={{ width: 'min(86vw, 520px)', height: 'min(86vw, 520px)' }}>
-            <Wheel ref={wheelRef} items={deck.items} onResult={onResult} />
+            <Wheel ref={wheelRef} items={deck.items} onResult={onResult} colors={deck.colors} />
             {deck.id === 'games' && (
               <div className="pointer-events-none absolute inset-0">
                 <div className="pac-ring" />
@@ -141,11 +141,17 @@ export default function App() {
         <div ref={resultRef} className="mt-8">
           {result ? (
             <div className="animate-fade-up mx-auto w-full max-w-xl rounded-3xl border border-line bg-panel/70 p-7 text-center backdrop-blur">
-              {(image.loading || image.url) && (
-                <div className="mx-auto mb-5 h-44 w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-ink-2">
-                  {image.url
-                    ? <img src={image.url} alt={result.name} className="h-full w-full object-cover" />
-                    : <div className="flex h-full w-full items-center justify-center text-sm text-muted">Loading image…</div>}
+              {(media.loading || media.image) && (
+                <div className="mx-auto mb-4 h-44 w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-ink-2">
+                  {media.image
+                    ? <img src={media.image} alt={result.name} className="h-full w-full object-cover" />
+                    : <div className="flex h-full w-full items-center justify-center text-sm text-muted">Loading…</div>}
+                </div>
+              )}
+              {media.preview && (
+                <div className="mx-auto mb-4 w-full max-w-sm">
+                  {media.track && <p className="mb-1 text-xs text-muted">▶ 30s preview · {media.track}</p>}
+                  <audio controls src={media.preview} className="w-full" />
                 </div>
               )}
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">{result.deck.icon} {result.deck.label}</p>

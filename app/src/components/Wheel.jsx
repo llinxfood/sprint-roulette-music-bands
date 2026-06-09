@@ -1,8 +1,9 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 
-const COLORS = ["#6366f1", "#8b5cf6", "#22d3ee", "#3b82f6", "#a855f7", "#06b6d4", "#7c3aed", "#0ea5e9"]
+const DEFAULT_COLORS = ["#6366f1", "#8b5cf6", "#22d3ee", "#3b82f6", "#a855f7", "#06b6d4", "#7c3aed", "#0ea5e9"]
 
-const Wheel = forwardRef(function Wheel({ items, onResult }, ref) {
+const Wheel = forwardRef(function Wheel({ items, onResult, colors }, ref) {
+  const COLORS = colors && colors.length ? colors : DEFAULT_COLORS
   const canvasRef = useRef(null)
   const [rotation, setRotation] = useState(0)
   const [spinning, setSpinning] = useState(false)
