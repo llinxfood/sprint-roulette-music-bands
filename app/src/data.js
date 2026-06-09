@@ -51,6 +51,8 @@ export function externalLink(deckId, item) {
     return { kind: 'spotify', label: 'Open in Spotify', href: `https://open.spotify.com/search/${encodeURIComponent(item)}` }
   if (deckId === 'movies')
     return { kind: 'imdb', label: 'View on IMDb', href: `https://www.imdb.com/find/?q=${encodeURIComponent(item)}&s=tt` }
+  if (deckId === 'books')
+    return { kind: 'goodreads', label: 'Find on Goodreads', href: `https://www.goodreads.com/search?q=${encodeURIComponent(item)}` }
   return null
 }
 

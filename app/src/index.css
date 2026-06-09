@@ -81,3 +81,7 @@ body {
   0%,100% { clip-path: polygon(100% 32%, 45% 50%, 100% 68%, 100% 100%, 0 100%, 0 0, 100% 0); }
   50%     { clip-path: polygon(100% 50%, 45% 50%, 100% 50%, 100% 100%, 0 100%, 0 0, 100% 0); }
 }
+
+/* ⚡ Relámpago (Greek Myth) */
+.lightning { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: #ffffff; animation: flash .7s ease-out forwards; }
+@keyframes flash { 0%{opacity:0} 6%{opacity:.9} 14%{opacity:.1} 22%{opacity:.75} 38%{opacity:.05} 55%{opacity:.4} 100%{opacity:0} }
