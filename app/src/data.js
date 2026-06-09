@@ -32,7 +32,7 @@ export const decks = [
   },
   {
     id: 'games', label: 'Retro Games', icon: '🎮', hint: 'video game',
-    colors: ['#e63946', '#1982c4', '#6a4c93', '#06a77d', '#ff595e', '#3f37c9'],
+    colors: ['#2121de', '#ffcc00', '#e1162c', '#ff9bce', '#00c8e0', '#ff8c00'],
     items: ['Tetris','Pac-Man','Doom','Zelda','Metroid','Sonic','Mega Man','Castlevania','Pong','Galaga','Donkey Kong','Street Fighter','Mortal Kombat','Contra','Pitfall','Asteroids','Centipede','Bomberman','Frogger','Tron','Gauntlet','Defender','Q*bert','Dig Dug','Space Invaders','Out Run','Bubble Bobble','Arkanoid','Joust','Spy Hunter','Paperboy','Double Dragon','Final Fight','Golden Axe','R-Type','Gradius','Ghosts ’n Goblins','Punch-Out','Excitebike','Duck Hunt','Missile Command','Tempest','Breakout','Dragon’s Lair','Ms. Pac-Man','Burgertime','Elevator Action','Rampage'],
   },
   {

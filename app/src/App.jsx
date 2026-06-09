@@ -17,6 +17,7 @@ export default function App() {
   const [history, setHistory] = useState([])
   const [copied, setCopied] = useState('')
   const [flash, setFlash] = useState(false)
+  const [meteors, setMeteors] = useState(false)
   const wheelRef = useRef(null)
   const resultRef = useRef(null)
 
@@ -47,8 +48,7 @@ export default function App() {
     if (id === 'volcanoes') {
       // La erupción del volcán (componente Volcano) ya es el efecto; no lanzamos confeti.
     } else if (id === 'stars') {
-      confetti({ shapes: ['star'], particleCount: 70, spread: 110, startVelocity: 30, scalar: 1.3, origin: { y: 0.4 }, colors: ['#ffffff', '#ffd23f', '#22d3ee', '#a78bfa'] })
-      confetti({ shapes: ['star'], particleCount: 40, spread: 140, startVelocity: 18, gravity: 0.6, scalar: 1, origin: { y: 0 }, colors: ['#ffffff', '#ffd23f'] })
+      setMeteors(true); setTimeout(() => setMeteors(false), 1900)
     } else if (id === 'myth') {
       setFlash(true); setTimeout(() => setFlash(false), 700)
       confetti({ particleCount: 110, spread: 90, origin: { y: 0.35 }, colors: ['#ffd23f', '#fff4c2', '#e9c46a', '#ffffff'] })
@@ -87,6 +87,13 @@ export default function App() {
             <path d="M38 0 L8 104 H30 L22 200 L60 76 H36 L50 0 Z" />
           </svg>
         </>
+      )}
+      {meteors && (
+        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <span key={i} className="meteor" style={{ left: `${5 + i * 13}%`, top: `${(i * 9) % 38}%`, animationDelay: `${(i * 0.13).toFixed(2)}s` }} />
+          ))}
+        </div>
       )}
       {/* HERO */}
       <header className="w-full max-w-3xl pt-14 text-center">

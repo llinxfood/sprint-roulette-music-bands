@@ -2,6 +2,13 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 
 const DEFAULT_COLORS = ["#6366f1", "#8b5cf6", "#22d3ee", "#3b82f6", "#a855f7", "#06b6d4", "#7c3aed", "#0ea5e9"]
 
+// texto negro o blanco según el brillo del sector (para paletas claras tipo Pac-Man)
+function textOn(hex) {
+  const c = hex.replace('#', '')
+  const r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16)
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62 ? '#0b1020' : '#fff'
+}
+
 const Wheel = forwardRef(function Wheel({ items, onResult, colors }, ref) {
   const COLORS = colors && colors.length ? colors : DEFAULT_COLORS
   const canvasRef = useRef(null)
@@ -37,7 +44,7 @@ const Wheel = forwardRef(function Wheel({ items, onResult, colors }, ref) {
         ctx.translate(R, R)
         ctx.rotate(start + arc / 2)
         ctx.textAlign = 'right'
-        ctx.fillStyle = i === highlight ? '#0b1020' : '#fff'
+        ctx.fillStyle = i === highlight ? '#0b1020' : textOn(COLORS[i % COLORS.length])
         ctx.font = `600 ${Math.max(7, Math.min(15, 480 / n))}px "Inter", sans-serif`
         let label = items[i]
         if (label.length > 30) label = label.slice(0, 29) + '…'
