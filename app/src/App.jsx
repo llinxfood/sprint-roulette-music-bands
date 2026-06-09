@@ -26,7 +26,10 @@ export default function App() {
     const m = window.location.hash.match(/deck=([\w-]+)/)
     if (m && decks.some(d => d.id === m[1])) setDeckId(m[1])
   }, [])
-  useEffect(() => { window.history.replaceState(null, '', `#deck=${deckId}`) }, [deckId])
+  useEffect(() => {
+    window.history.replaceState(null, '', `#deck=${deckId}`)
+    setResult(null)   // al cambiar de baraja, oculta el resultado anterior
+  }, [deckId])
 
   // Imagen del resultado (Wikipedia)
   useEffect(() => {
